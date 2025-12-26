@@ -1,0 +1,552 @@
+<!doctype html><html lang="en"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Phone Production Report — Machines</title>
+    <style>
+         :root {
+            --bg: #0f1724;
+            --card: #0b1220;
+            --muted: #9aa6b2;
+            --accent1: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-2: rgba(255, 255, 255, 0.02);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+        
+        * {
+            box-sizing: border-box
+        }
+        
+        body {
+            margin: 0;
+            background: radial-gradient(1200px 600px at 10% 10%, rgba(124, 58, 237, 0.08), transparent), radial-gradient(1000px 500px at 90% 90%, rgba(6, 182, 212, 0.05), transparent), var(--bg);
+            color: #e6eef6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            padding: 32px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            display: grid;
+            gap: 20px;
+            grid-template-columns: 1fr;
+        }
+        
+        header {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+        
+        .logo {
+            width: 64px;
+            height: 64px;
+            border-radius: 12px;
+            background: var(--accent1);
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            font-size: 20px;
+            color: white;
+            box-shadow: 0 6px 30px rgba(12, 18, 30, 0.6);
+        }
+        
+        h1 {
+            margin: 0;
+            font-size: 20px
+        }
+        
+        p.lead {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px
+        }
+        
+        .card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            border-radius: 14px;
+            padding: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6);
+        }
+        
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 240px;
+            gap: 18px
+        }
+        
+        @media (max-width:820px) {
+            .grid-2 {
+                grid-template-columns: 1fr
+            }
+        }
+        /* production table */
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px
+        }
+        
+        thead th {
+            text-align: left;
+            padding: 10px 12px;
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 13px
+        }
+        
+        tbody td {
+            padding: 12px;
+            border-top: 1px solid var(--glass-2);
+            vertical-align: middle
+        }
+        
+        .model {
+            display: flex;
+            gap: 10px;
+            align-items: center
+        }
+        
+        .chip {
+            min-width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            display: grid;
+            place-items: center;
+            background: var(--glass);
+            font-weight: 700
+        }
+        
+        .model-name {
+            font-weight: 600
+        }
+        
+        .rating {
+            color: #ffd86b;
+            font-weight: 700
+        }
+        
+        .phone-stats {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+        
+        .stat {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 10px;
+            border-radius: 10px;
+            min-width: 120px
+        }
+        
+        .stat small {
+            display: block;
+            color: var(--muted);
+            font-size: 12px
+        }
+        
+        .stat b {
+            display: block;
+            font-size: 16px
+        }
+        
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 12px
+        }
+        /* unique badges */
+        
+        .badge {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            background: linear-gradient(90deg, #111827, #0b1220);
+            border: 1px solid rgba(255, 255, 255, 0.03)
+        }
+        /* footer actions */
+        
+        .actions {
+            display: flex;
+            gap: 8px
+        }
+        
+        .btn {
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 0;
+            cursor: pointer;
+            font-weight: 600
+        }
+        
+        .btn-ghost {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            color: var(--muted)
+        }
+        
+        .btn-primary {
+            background: var(--accent1);
+            color: white;
+            box-shadow: 0 10px 30px rgba(7, 89, 133, 0.12)
+        }
+        /* small responsive tweaks */
+        
+        @media (max-width:520px) {
+            .chip {
+                min-width: 40px;
+                height: 40px
+            }
+            .stat {
+                min-width: 100px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">MP</div>
+            <div>
+                <h1>Phone Production Report — Machines (5 units)</h1>
+                <p class="lead">Each machine produces <strong>10 phones / hour</strong>. Total line output: <strong>50 phones / hour</strong>.</p>
+            </div>
+        </header>
+
+        <!-- User Input Form -->
+        <section class="card" style="margin-top:10px; padding:18px;">
+            <h2 style="margin:0 0 12px 0; font-size:18px;">Add / Update Machine Details</h2>
+            <div style="display:grid; gap:12px; grid-template-columns:1fr 1fr 1fr 1fr 1fr;">
+                <input id="machineId" type="number" min="1" max="5" placeholder="Machine No" class="input">
+                <input id="phoneModel" type="text" placeholder="Model" class="input">
+                <input id="rating" type="number" step="0.1" min="1" max="5" placeholder="Rating" class="input" oninput="autoPrice()">
+                <input id="price" type="number" placeholder="Price (Auto)" class="input" readonly="">
+                <button onclick="updateMachine()" class="btn btn-primary">Update</button>
+            </div>
+            <p style="color:var(--muted); font-size:12px; margin-top:6px;">Price auto-calculates from rating × ₹25,000. You can update any machine.</p>
+        </section>
+
+        <!-- Sort Price Button -->
+        <section class="card" style="margin-top:10px; padding:18px; text-align:center;">
+            <button onclick="sortPrice()" class="btn btn-secondary">Sort by Price (Low → High)</button>
+        </section>
+
+        <section class="card">
+            <div class="grid-2">
+                <div>
+                    <table aria-label="production table">
+                        <thead>
+                            <tr>
+                                <th>Machine</th>
+                                <th>Phones / hr</th>
+                                <th>Model</th>
+                                <th>Quality</th>
+                                <th>Post Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+
+                            
+
+                            
+
+                            
+
+                            
+                        <tr>
+                                <td>Machine 5</td>
+                                <td>10</td>
+                                <td>
+                                    <div class="model">
+                                        <div class="chip">VO</div>
+                                        <div>
+                                            <div class="model-name">Vivo</div>
+                                            <div style="font-size:12px;color:var(--muted)">Camera-focused</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="rating">3.8 ★</span></td>
+                                <td>₹95,000</td>
+                            </tr><tr>
+                                <td>Machine 1</td>
+                                <td>10</td>
+                                <td>
+                                    <div class="model">
+                                        <div class="chip">RM</div>
+                                        <div>
+                                            <div class="model-name">RM</div>
+                                            <div class="muted" style="font-size:12px;color:var(--muted)">Mid-range series</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="rating">5 ★</span></td>
+                                <td>₹125000</td>
+                            </tr><tr>
+                                <td>Machine 2</td>
+                                <td>10</td>
+                                <td>
+                                    <div class="model">
+                                        <div class="chip">VO</div>
+                                        <div>
+                                            <div class="model-name">VO</div>
+                                            <div style="font-size:12px;color:var(--muted)">Value flagship</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="rating">3.9 ★</span></td>
+                                <td>₹97500</td>
+                            </tr><tr>
+                                <td>Machine 4</td>
+                                <td>10</td>
+                                <td>
+                                    <div class="model">
+                                        <div class="chip">SS</div>
+                                        <div>
+                                            <div class="model-name">Samsung</div>
+                                            <div style="font-size:12px;color:var(--muted)">Flagship + A-series</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="rating">4.3 ★</span></td>
+                                <td>₹2,10,000</td>
+                            </tr><tr>
+                                <td>Machine 3</td>
+                                <td>10</td>
+                                <td>
+                                    <div class="model">
+                                        <div class="chip">VO</div>
+                                        <div>
+                                            <div class="model-name">VO</div>
+                                            <div style="font-size:12px;color:var(--muted)">Premium series</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="rating">5 ★</span></td>
+                                <td>₹125000</td>
+                            </tr></tbody>
+                    </table>
+
+                    <div class="total-row" style="margin-top:14px">
+                        <div class="badge">Total machines: 5</div>
+                        <div class="badge">Total output: <strong>50 phones / hr</strong></div>
+                    </div>
+                </div>
+
+                <aside>
+                    <div style="display:flex;flex-direction:column;gap:12px">
+                        <div class="card" style="padding:12px">
+                            <div style="display:flex;justify-content:space-between;align-items:center">
+                                <div>
+                                    <small style="color:var(--muted)">Line Efficiency</small>
+                                    <div style="font-size:20px;font-weight:700">92.4%</div>
+                                </div>
+                                <div style="text-align:right">
+                                    <small style="color:var(--muted)">Avg. Quality</small>
+                                    <div style="font-weight:700">4.34 ★</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card" style="padding:12px">
+                            <div style="font-size:13px;color:var(--muted);margin-bottom:8px">Quick Stats</div>
+                            <div class="phone-stats">
+                                <div class="stat"><small>Machines</small><b>5</b></div>
+                                <div class="stat"><small>Per Machine</small><b>10 / hr</b></div>
+                                <div class="stat"><small>Total / hr</small><b>50</b></div>
+                                <div class="stat"><small>Top Model</small><b>iPhone</b></div>
+                            </div>
+                        </div>
+
+                        <div class="card" style="padding:12px;display:flex;flex-direction:column;gap:8px">
+                            <div style="font-size:13px;color:var(--muted)">Actions</div>
+                            <div class="actions">
+                                <button class="btn btn-ghost" onclick="downloadHTML()">Download HTML</button>
+                                <button class="btn btn-primary" onclick="copyToClipboard()">Copy Code</button>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <footer style="text-align:center;color:var(--muted);font-size:13px;margin-top:6px">
+            This single-file demo is editable — customize models, ratings and amounts as needed.
+        </footer>
+    </div>
+
+    <script>
+        // Copy the current page's HTML source into clipboard
+        function copyToClipboard() {
+            const html = document.documentElement.outerHTML;
+            navigator.clipboard.writeText(html).then(() => {
+                alert('Page HTML copied to clipboard! Paste into a file and save as .html');
+            }).catch(() => alert('Unable to copy. Please copy manually.'));
+        }
+
+        function downloadHTML() {
+            const html = '<!doctype html>' + document.documentElement.outerHTML;
+            const blob = new Blob([html], {
+                type: 'text/html'
+            });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'phone-production.html';
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => {
+                URL.revokeObjectURL(url);
+                a.remove();
+            }, 5000);
+        }
+
+        function updateMachine() {
+            let id = document.getElementById('machineId').value;
+            let model = document.getElementById('phoneModel').value;
+            let price = document.getElementById('price').value;
+            let rating = document.getElementById('rating').value;
+
+            if (!id || !model || !rating || !price) {
+                alert('Please fill all fields');
+                return;
+            }
+
+            let row = document.querySelectorAll('tbody tr')[id - 1];
+            if (!row) {
+                alert('Invalid machine number');
+                return;
+            }
+
+            // Update Model
+            row.children[2].querySelector('.model-name').innerText = model;
+            row.children[2].querySelector('.chip').innerText = model.slice(0, 2).toUpperCase();
+
+            // Update Rating
+            row.children[3].innerHTML = `<span class="rating">${rating} ★</span>`;
+
+            row.children[4].innerText = `₹${price}`;
+
+            alert('Machine updated successfully!');
+        }
+
+        function sortPrice() {
+            let tbody = document.querySelector('tbody');
+            let rows = Array.from(tbody.querySelectorAll('tr'));
+
+            rows.sort((a, b) => {
+                let priceA = parseInt(a.children[4].innerText.replace(/[^0-9]/g, ''));
+                let priceB = parseInt(b.children[4].innerText.replace(/[^0-9]/g, ''));
+                return priceA - priceB;
+            });
+
+            rows.forEach(r => tbody.appendChild(r));
+            alert('Prices rearranged (low → high)!');
+        }
+
+        function autoPrice() {
+            let r = document.getElementById('rating').value;
+            if (r) {
+                document.getElementById('price').value = Math.round(r * 25000);
+            }
+        }
+
+        function updateMachine() {
+            let id = document.getElementById('machineId').value;
+            let model = document.getElementById('phoneModel').value;
+            let rating = document.getElementById('rating').value;
+            let price = document.getElementById('price').value;
+
+            if (!id || !model || !rating || !price) {
+                alert('Fill all fields');
+                return;
+            }
+
+            let row = document.querySelectorAll('tbody tr')[id - 1];
+            if (!row) {
+                alert('Invalid machine');
+                return;
+            }
+
+            row.children[2].querySelector('.model-name').innerText = model;
+            row.children[2].querySelector('.chip').innerText = model.slice(0, 2).toUpperCase();
+
+            row.children[3].innerHTML = `<span class='rating'>${rating} ★</span>`;
+            row.children[4].innerText = `₹${price}`;
+
+            alert('Updated successfully!');
+        }
+
+        function sortPrice() {
+            let tbody = document.querySelector('tbody');
+            let rows = Array.from(tbody.querySelectorAll('tr'));
+
+            rows.sort((a, b) => {
+                let A = parseInt(a.children[4].innerText.replace(/[^0-9]/g, ''));
+                let B = parseInt(b.children[4].innerText.replace(/[^0-9]/g, ''));
+                return A - B;
+            });
+            rows.forEach(r => tbody.appendChild(r));
+        }
+
+        function sortRating() {
+            let tbody = document.querySelector('tbody');
+            let rows = Array.from(tbody.querySelectorAll('tr'));
+
+            rows.sort((a, b) => {
+                let A = parseFloat(a.children[3].innerText);
+                let B = parseFloat(b.children[3].innerText);
+                return B - A;
+            });
+            rows.forEach(r => tbody.appendChild(r));
+        }
+    </script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+
+</body></html>
